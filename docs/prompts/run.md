@@ -14,3 +14,9 @@ Acesse `http://localhost:3000` e execute o cenário **"Buscar missões para toda
  Automatize o cenário **"Buscar missões para todas as bases lunares disponíveis"**, documentado em `docs/storefront.md` para a funcionalidade de "Busca de Missões".
 
  Automatize os cenários documentado em `docs/storefront.md` para a funcionalidade de "Busca de Missões".
+
+ Automatize os cenários documentado em `docs/storefront.md` para a funcionalidade de "Mapa de Assentos".
+
+ Automatize os cenários documentado em `docs/storefront.md` para a funcionalidade de "Passageiros".
+ 
+ 

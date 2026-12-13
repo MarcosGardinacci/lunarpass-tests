@@ -128,6 +128,30 @@ export async function createSoldOutReservation(missionId: string) {
   await insertTickets(tickets)
 }
 
+export async function createReservationWithSeats(missionId: string, seats: string[]) {
+  const reservationId = crypto.randomUUID()
+  const reservation: Reservation = {
+    id: reservationId,
+    userId: null,
+    missionId,
+    reservationCode: generateReservationCode(),
+    contactEmail: 'papito@teste.com',
+    totalPrice: (seats.length * 1000).toFixed(2),
+    status: 'confirmed',
+  }
+  await insertReservation(reservation)
+
+  const tickets: Ticket[] = seats.map((seat, index) => ({
+    id: crypto.randomUUID(),
+    reservationId,
+    missionId,
+    seat,
+    fullName: `Passageiro ${index + 1}`,
+    document: `XP200${index + 1}`,
+  }))
+  await insertTickets(tickets)
+}
+
 // ---- lunar bases ----
 
 export async function insertLunarBase(base: LunarBase) {
