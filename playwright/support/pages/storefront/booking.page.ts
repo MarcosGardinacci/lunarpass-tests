@@ -8,6 +8,11 @@ export class BookingPage {
   readonly continueButton: Locator
   readonly seatAlert: Locator
   readonly orderSummary: Locator
+  readonly paymentHeading: Locator
+  readonly fullNameInput: Locator
+  readonly passportInput: Locator
+  readonly goToPaymentButton: Locator
+  readonly validationAlert: Locator
 
   constructor(page: Page) {
     this.page = page
@@ -17,6 +22,11 @@ export class BookingPage {
     this.continueButton = page.getByRole('button', { name: 'Continuar' })
     this.seatAlert = page.getByRole('alert')
     this.orderSummary = page.getByRole('complementary')
+    this.paymentHeading = page.getByRole('heading', { name: 'Pagamento' })
+    this.fullNameInput = page.getByLabel('Nome completo')
+    this.passportInput = page.getByLabel('Passaporte')
+    this.goToPaymentButton = page.getByRole('button', { name: 'Ir para pagamento' })
+    this.validationAlert = page.getByRole('alert')
   }
 
   async go(missionId: string) {
@@ -44,5 +54,14 @@ export class BookingPage {
 
   async continue() {
     await this.continueButton.click()
+  }
+
+  async fillPassenger(fullName: string, passport: string) {
+    await this.fullNameInput.fill(fullName)
+    await this.passportInput.fill(passport)
+  }
+
+  async goToPayment() {
+    await this.goToPaymentButton.click()
   }
 }
