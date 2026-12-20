@@ -18,5 +18,7 @@ Acesse `http://localhost:3000` e execute o cenário **"Buscar missões para toda
  Automatize os cenários documentado em `docs/storefront.md` para a funcionalidade de "Mapa de Assentos".
 
  Automatize os cenários documentado em `docs/storefront.md` para a funcionalidade de "Passageiros".
+
+  Automatize os cenários documentado em `docs/storefront.md` para a funcionalidade de "Pagamento e Emissão do Ticket".
  
  

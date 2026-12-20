@@ -13,6 +13,15 @@ export class BookingPage {
   readonly passportInput: Locator
   readonly goToPaymentButton: Locator
   readonly validationAlert: Locator
+  readonly contactEmailInput: Locator
+  readonly cardNameInput: Locator
+  readonly cardNumberInput: Locator
+  readonly expiryInput: Locator
+  readonly cvvInput: Locator
+  readonly payButton: Locator
+  readonly confirmationHeading: Locator
+  readonly reservationCode: Locator
+  readonly reservationTickets: Locator
 
   constructor(page: Page) {
     this.page = page
@@ -27,6 +36,15 @@ export class BookingPage {
     this.passportInput = page.getByLabel('Passaporte')
     this.goToPaymentButton = page.getByRole('button', { name: 'Ir para pagamento' })
     this.validationAlert = page.getByRole('alert')
+    this.contactEmailInput = page.getByLabel('E-mail de contato')
+    this.cardNameInput = page.getByLabel('Nome no cartão')
+    this.cardNumberInput = page.getByLabel('Número do cartão')
+    this.expiryInput = page.getByLabel('Validade')
+    this.cvvInput = page.getByLabel('CVV')
+    this.payButton = page.getByRole('button', { name: 'Pagar e reservar' })
+    this.confirmationHeading = page.getByRole('heading', { name: 'Sua reserva está confirmada.' })
+    this.reservationCode = page.getByTestId('reservation-code')
+    this.reservationTickets = page.getByTestId('reservation-ticket')
   }
 
   async go(missionId: string) {
@@ -63,5 +81,27 @@ export class BookingPage {
 
   async goToPayment() {
     await this.goToPaymentButton.click()
+  }
+
+  getTicketBySeat(seat: string): Locator {
+    return this.page.locator(`[data-testid="reservation-ticket"][data-seat="${seat}"]`)
+  }
+
+  async fillPayment(data: {
+    contactEmail: string
+    cardName: string
+    cardNumber: string
+    expiry: string
+    cvv: string
+  }) {
+    await this.contactEmailInput.fill(data.contactEmail)
+    await this.cardNameInput.fill(data.cardName)
+    await this.cardNumberInput.fill(data.cardNumber)
+    await this.expiryInput.fill(data.expiry)
+    await this.cvvInput.fill(data.cvv)
+  }
+
+  async submitPayment() {
+    await this.payButton.click()
   }
 }
